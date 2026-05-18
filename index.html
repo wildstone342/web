@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Modern Animated Website</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        body{
+            background:#0f172a;
+            color:white;
+            overflow-x:hidden;
+            position:relative;
+        }
+
+        .section{
+            padding:80px 60px;
+            position:relative;
+        }
+
+        .section-title{
+            font-size:38px;
+            text-align:center;
+            margin-bottom:30px;
+            letter-spacing:1px;
+            color:#38bdf8;
+            animation:fadeIn 1.2s ease;
+        }
+
+        .section-text{
+            max-width:900px;
+            margin:0 auto 40px;
+            text-align:center;
+            line-height:1.8;
+            color:#cbd5e1;
+            animation:fadeIn 1.4s ease;
+        }
+
+        .section-text strong{
+            color:#f8fafc;
+        }
+
+        .hero{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            text-align:center;
+            padding:20px;
+            background:linear-gradient(180deg, rgba(15,23,42,0.95), rgba(15,23,42,0.95)), url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            background-attachment:fixed;
+        }
+
+        .hero::after{
+            content:'';
+            position:absolute;
+            inset:0;
+            background:linear-gradient(180deg, rgba(15,23,42,0.65), rgba(15,23,42,0.85));
+            pointer-events:none;
+        }
+
+        .hero > *{
+            position:relative;
+            z-index:1;
+        }
+
+        nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:20px;
+            padding:20px 60px;
+            background:rgba(15,23,42,0.8);
+            backdrop-filter:blur(12px);
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+
+        nav h1{
+            color:#38bdf8;
+            font-size:30px;
+        }
+
+        .nav-toggle{
+            display:none;
+            border:none;
+            background:transparent;
+            color:#e2e8f0;
+            font-size:32px;
+            cursor:pointer;
+            padding:8px;
+        }
+
+        .menu{
+            display:flex;
+            gap:30px;
+            list-style:none;
+        }
+
+        .menu li{
+            font-size:18px;
+        }
+
+        nav a{
+            color:#e2e8f0;
+            text-decoration:none;
+            transition:0.3s;
+        }
+
+        nav a:hover,
+        nav a.active{
+            color:#38bdf8;
+            transform:scale(1.05);
+        }
+
+        .typing{
+            font-size:58px;
+            background:linear-gradient(to right,#38bdf8,#f472b6);
+            -webkit-background-clip:text;
+            color:transparent;
+            overflow:hidden;
+            white-space:nowrap;
+            border-right:4px solid rgba(255,255,255,0.6);
+            width:0;
+            animation:typing 4s steps(30,end) forwards,
+                      blink 1s infinite;
+        }
+
+        @keyframes typing{
+            from{ width:0; }
+            to{ width:100%; }
+        }
+
+        @keyframes blink{
+            50%{ border-color:transparent; }
+        }
+
+        .hero p{
+            margin-top:25px;
+            font-size:22px;
+            width:min(760px,90%);
+            line-height:35px;
+            animation:fadeIn 2s;
+        }
+
+        .btn{
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            margin-top:35px;
+            padding:16px 40px;
+            border:none;
+            border-radius:30px;
+            background:#38bdf8;
+            color:white;
+            font-size:18px;
+            cursor:pointer;
+            transition:0.4s;
+            box-shadow:0 0 25px rgba(56,189,248,0.45);
+            text-decoration:none;
+        }
+
+        .btn:hover{
+            transform:scale(1.05);
+            box-shadow:0 0 35px rgba(56,189,248,0.6);
+        }
+
+        .grid{
+            display:grid;
+            gap:30px;
+        }
+
+        .container{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:30px;
+            padding:0;
+        }
+
+        .card{
+            background:#1e293b;
+            padding:25px;
+            border-radius:20px;
+            transition:0.5s;
+            box-shadow:0 5px 25px rgba(0,0,0,0.35);
+            animation:fadeIn 1.2s ease;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+            box-shadow:0 15px 35px rgba(56,189,248,0.25);
+        }
+
+        img{
+            width:100%;
+            border-radius:18px;
+            margin-top:20px;
+            transition:0.4s ease;
+            display:block;
+            object-fit:cover;
+        }
+
+        img:hover{
+            transform:scale(1.04);
+        }
+
+        ul{
+            margin-top:20px;
+            line-height:40px;
+            font-size:18px;
+            color:#cbd5e1;
+        }
+
+        select{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:12px;
+            margin-top:20px;
+            font-size:16px;
+            background:#0f172a;
+            color:#e2e8f0;
+            outline:none;
+        }
+
+        table{
+            width:100%;
+            margin-top:20px;
+            border-collapse:collapse;
+            color:#e2e8f0;
+        }
+
+        th,td{
+            padding:15px;
+            text-align:center;
+        }
+
+        th{
+            background:#38bdf8;
+        }
+
+        td{
+            background:#334155;
+        }
+
+        tr:hover td{
+            background:#475569;
+        }
+
+        .gallery-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:20px;
+        }
+
+        .gallery-card{
+            border-radius:20px;
+            overflow:hidden;
+            position:relative;
+            box-shadow:0 10px 30px rgba(0,0,0,0.25);
+            transition:transform 0.4s ease;
+        }
+
+        .gallery-card:hover{
+            transform:translateY(-10px);
+        }
+
+        .gallery-card::before{
+            content:'';
+            position:absolute;
+            inset:0;
+            background:linear-gradient(180deg,transparent,rgba(0,0,0,0.35));
+        }
+
+        .gallery-card span{
+            position:absolute;
+            left:20px;
+            bottom:20px;
+            color:white;
+            font-size:18px;
+            z-index:1;
+            text-shadow:0 0 15px rgba(0,0,0,0.8);
+        }
+
+        .about-grid{
+            display:grid;
+            grid-template-columns:1.2fr 0.8fr;
+            gap:40px;
+            align-items:center;
+        }
+
+        .about-text{
+            color:#cbd5e1;
+            line-height:1.8;
+        }
+
+        .skill{
+            margin-bottom:18px;
+        }
+
+        .skill-title{
+            display:flex;
+            justify-content:space-between;
+            font-size:16px;
+            margin-bottom:8px;
+            color:#e2e8f0;
+        }
+
+        .skill-bar{
+            width:100%;
+            height:14px;
+            background:#334155;
+            border-radius:999px;
+            overflow:hidden;
+        }
+
+        .skill-level{
+            height:100%;
+            border-radius:999px;
+            background:linear-gradient(90deg,#38bdf8,#818cf8);
+            transform:scaleX(0);
+            transform-origin:left;
+            animation:grow 1.2s ease forwards;
+        }
+
+        .contact-card{
+            background:#111827;
+            border-radius:22px;
+            padding:35px;
+            box-shadow:0 15px 35px rgba(0,0,0,0.35);
+        }
+
+        .form-group{
+            display:flex;
+            flex-direction:column;
+            gap:10px;
+            margin-bottom:20px;
+        }
+
+        input,
+        textarea{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:14px;
+            background:#0f172a;
+            color:#e2e8f0;
+            font-size:16px;
+            resize:vertical;
+            outline:none;
+        }
+
+        textarea{
+            min-height:140px;
+        }
+
+        .contact-note{
+            color:#94a3b8;
+            margin-bottom:25px;
+        }
+
+        .social{
+            text-align:center;
+            margin:40px 0 0;
+        }
+
+        .social i{
+            font-size:32px;
+            margin:18px;
+            cursor:pointer;
+            transition:0.3s;
+            display:inline-block;
+        }
+
+        .social i:hover{
+            transform:translateY(-5px);
+            color:#38bdf8;
+        }
+
+        footer{
+            text-align:center;
+            padding:30px;
+            background:#020617;
+            margin-top:20px;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(40px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        @keyframes grow{
+            to{ transform:scaleX(var(--level)); }
+        }
+
+        @media(max-width:900px){
+            nav{padding:16px 30px;}
+            .hero{padding:40px 20px;}
+            .section{padding:60px 30px;}
+            .about-grid{grid-template-columns:1fr;}
+        }
+
+        @media(max-width:760px){
+            nav{flex-wrap:wrap; padding:18px 20px;}
+            .nav-toggle{display:inline-flex;}
+            .menu{
+                width:100%;
+                flex-direction:column;
+                gap:0;
+                overflow:hidden;
+                max-height:0;
+                transform:translateY(-20px);
+                opacity:0;
+                transition:max-height 0.35s ease, transform 0.35s ease, opacity 0.35s ease;
+                border-radius:0 0 20px 20px;
+                background:rgba(15,23,42,0.98);
+                margin-top:10px;
+            }
+            .menu.open{
+                max-height:260px;
+                transform:translateY(0);
+                opacity:1;
+            }
+            .menu li{
+                width:100%;
+                padding:14px 24px;
+                border-top:1px solid rgba(255,255,255,0.08);
+                opacity:0;
+                transform:translateY(-12px);
+                transition:opacity 0.28s ease, transform 0.28s ease;
+            }
+            .menu.open li{
+                opacity:1;
+                transform:translateY(0);
+            }
+            .menu li:first-child{border-top:none;}
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="circles">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <nav>
+        <h1>MySite</h1>
+        <button class="nav-toggle" aria-label="Open navigation menu">☰</button>
+        <ul class="menu">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <h2 class="typing">Creative Web Design 🚀</h2>
+        <p>
+            Welcome to a modern animated webpage that feels alive. Scroll down to see the new image gallery, skills section, and contact panel.
+        </p>
+        <a href="#gallery" class="btn" id="heroButton">Explore Gallery</a>
+    </section>
+
+    <section class="section" id="gallery">
+        <h2 class="section-title">Gallery</h2>
+        <p class="section-text">
+            Browse a curated image gallery with modern animations, image cards, and hover effects. These visuals are built right into the site layout for a polished presentation.
+        </p>
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="City View" loading="lazy">
+                <span>City Lights</span>
+            </div>
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=900&q=80" alt="Mountain" loading="lazy">
+                <span>Mountain Peak</span>
+            </div>
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" alt="Workspace" loading="lazy">
+                <span>Creative Space</span>
+            </div>
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80" alt="Ocean" loading="lazy">
+                <span>Ocean Waves</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <h2 class="section-title">About & Skills</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>
+                    I build interactive websites with smooth animations, responsive layouts, and clean design. This page includes a responsive navbar, animated hero section, gallery cards, skills progress bars, and a working contact form.
+                </p>
+                <p>
+                    The goal is to make the site feel dynamic while keeping navigation intuitive and the content clear.
+                </p>
+            </div>
+            <div>
+                <div class="skill">
+                    <div class="skill-title"><span>HTML</span><span>95%</span></div>
+                    <div class="skill-bar"><div class="skill-level" style="--level:0.95;"></div></div>
+                </div>
+                <div class="skill">
+                    <div class="skill-title"><span>CSS</span><span>92%</span></div>
+                    <div class="skill-bar"><div class="skill-level" style="--level:0.92;"></div></div>
+                </div>
+                <div class="skill">
+                    <div class="skill-title"><span>JavaScript</span><span>88%</span></div>
+                    <div class="skill-bar"><div class="skill-level" style="--level:0.88;"></div></div>
+                </div>
+                <div class="skill">
+                    <div class="skill-title"><span>UI Animation</span><span>90%</span></div>
+                    <div class="skill-bar"><div class="skill-level" style="--level:0.90;"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-text">
+            Have a question or want to collaborate? Send a quick message and the page will show a confirmation right away.
+        </p>
+        <div class="contact-card">
+            <p class="contact-note">This form is interactive and shows a thank you note after submission.</p>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input id="name" type="text" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" placeholder="Your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" placeholder="Tell me what you need" required></textarea>
+                </div>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <div class="social">
+        <i>🌐</i>
+        <i>📘</i>
+        <i>📸</i>
+        <i>▶️</i>
+    </div>
+
+    <footer>
+        <h3>✨ Designed By Sanjay ✨</h3>
+    </footer>
+
+    <script>
+        const navLinks = document.querySelectorAll('nav a');
+        const sections = document.querySelectorAll('section[id]');
+
+        function updateActiveLink() {
+            const scrollPosition = window.scrollY + 140;
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+                const link = document.querySelector(`nav a[href="#${id}"]`);
+                if (scrollPosition >= top && scrollPosition < top + height) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveLink);
+        updateActiveLink();
+
+        document.getElementById('contactForm').addEventListener('submit', event => {
+            event.preventDefault();
+            alert('Thanks! Your message has been received.');
+            event.target.reset();
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.forEach(item => item.classList.remove('active'));
+                link.classList.add('active');
+                menu.classList.remove('open');
+            });
+        });
+
+        const navToggle = document.querySelector('.nav-toggle');
+        const menu = document.querySelector('.menu');
+
+        navToggle.addEventListener('click', () => {
+            menu.classList.toggle('open');
+            navToggle.textContent = menu.classList.contains('open') ? '✕' : '☰';
+        });
+    </script>
+
+</body>
+</html>
